@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entertainment Event Registration</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        padding: 20px;
+    }
+    form {
+        max-width: 500px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+    button {
+        margin-top: 15px;
+        background-color: #4CAF50;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    button:hover {
+        background-color: #45a049;
+    }
+    .error {
+        color: red;
+        font-size: 13px;
+    }
+</style>
+</head>
+<body>
+
+<form id="entertainmentForm">
+    <h2>Entertainment Event Registration</h2>
+
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" name="name" required>
+    <div class="error" id="nameError"></div>
+
+    <label for="email">Email Address:</label>
+    <input type="email" id="email" name="email" required>
+    <div class="error" id="emailError"></div>
+
+    <label for="event">Choose Event Type:</label>
+    <select id="event" name="event" required>
+        <option value="">-- Select an Event --</option>
+        <option value="concert">Concert</option>
+        <option value="movie">Movie Night</option>
+        <option value="comedy">Comedy Show</option>
+        <option value="theatre">Theatre Play</option>
+    </select>
+    <div class="error" id="eventError"></div>
+
+    <label for="comments">Special Requests / Comments:</label>
+    <textarea id="comments" name="comments" rows="4"></textarea>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+document.getElementById('entertainmentForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevent form from submitting immediately
+
+    let isValid = true;
+
+    // Clear previous errors
+    document.querySelectorAll('.error').forEach(el => el.textContent = '');
+
+    // Validate Name
+    const name = document.getElementById('name').value.trim();
+    if (name.length < 2) {
+        document.getElementById('nameError').textContent = 'Name must be at least 2 characters.';
+        isValid = false;
+    }
+
+    // Validate Email
+    const email = document.getElementById('email').value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        document.getElementById('emailError').textContent = 'Please enter a valid email.';
+        isValid = false;
+    }
+
+    // Validate Event Selection
+    const event = document.getElementById('event').value;
+    if (!event) {
+        document.getElementById('eventError').textContent = 'Please select an event.';
+        isValid = false;
+    }
+
+    // If valid, show confirmation
+    if (isValid) {
+        alert(`Thank you, ${name}! You have registered for the ${event} event.`);
+        this.reset();
+    }
+});
+</script>
+
+</body>
+</html>

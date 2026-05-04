@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Registration Form</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        .form-container {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-top: 50px;
+        }
+        .form-title {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #343a40;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="col-md-6 offset-md-3 form-container">
+        <h2 class="form-title">📚 Book Registration</h2>
+        <form id="bookForm" novalidate>
+            <!-- Book Title -->
+            <div class="form-group">
+                <label for="title">Book Title <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="title" placeholder="Enter book title" required>
+                <div class="invalid-feedback">Please enter the book title.</div>
+            </div>
+
+            <!-- Author -->
+            <div class="form-group">
+                <label for="author">Author <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="author" placeholder="Enter author name" required>
+                <div class="invalid-feedback">Please enter the author's name.</div>
+            </div>
+
+            <!-- Genre -->
+            <div class="form-group">
+                <label for="genre">Genre</label>
+                <select class="form-control" id="genre">
+                    <option value="">Select genre</option>
+                    <option>Fiction</option>
+                    <option>Non-Fiction</option>
+                    <option>Science</option>
+                    <option>History</option>
+                    <option>Biography</option>
+                </select>
+            </div>
+
+            <!-- Publication Year -->
+            <div class="form-group">
+                <label for="year">Publication Year</label>
+                <input type="number" class="form-control" id="year" placeholder="e.g., 2024" min="1000" max="9999">
+            </div>
+
+            <!-- ISBN -->
+            <div class="form-group">
+                <label for="isbn">ISBN</label>
+                <input type="text" class="form-control" id="isbn" placeholder="Enter ISBN number">
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary btn-block">Register Book</button>
+        </form>
+    </div>
+</div>
+
+<!-- Bootstrap JS + jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Form validation
+    document.getElementById('bookForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        let form = event.target;
+        if (form.checkValidity() === false) {
+            event.stopPropagation();
+        } else {
+            // Collect form data
+            let bookData = {
+                title: document.getElementById('title').value.trim(),
+                author: document.getElementById('author').value.trim(),
+                genre: document.getElementById('genre').value,
+                year: document.getElementById('year').value,
+                isbn: document.getElementById('isbn').value.trim()
+            };
+            alert("✅ Book Registered Successfully!\n\n" + JSON.stringify(bookData, null, 2));
+            form.reset();
+        }
+        form.classList.add('was-validated');
+    });
+</script>
+
+</body>
+</html>
